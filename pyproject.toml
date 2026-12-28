@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "uvlhub_splent"
 version = "3.0.17"
-description = "uvlhub_splent is an app built with SPLENT (https://www.splent.io)"
+description = "The open repository of UVL feature models, integrated with Zenodo and flamapy."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
