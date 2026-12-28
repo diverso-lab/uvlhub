@@ -36,7 +36,8 @@ Docker creates it as an empty directory and installing features fails later.
 Create it once as a real file.
 
 ```bash
-rm -rf ~/.gitconfig && touch ~/.gitconfig
+[ -d ~/.gitconfig ] && rmdir ~/.gitconfig
+touch ~/.gitconfig
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
