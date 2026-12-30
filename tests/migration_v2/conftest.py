@@ -23,13 +23,14 @@ import os
 import shutil
 import subprocess
 import time
-import tomllib
 import uuid
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pytest
 import sqlalchemy as sa
+
+from splent_framework.utils.pyproject_reader import PyprojectReader
 
 from uvlhub_splent.migration_v2.cli import grant_statements
 from uvlhub_splent.migration_v2.ledger import ensure_inputs
@@ -49,7 +50,7 @@ PRODUCT = Path(__file__).resolve().parents[2]
 
 
 def _unpinned_features() -> list[str]:
-    splent = tomllib.loads((PRODUCT / "pyproject.toml").read_text())["tool"]["splent"]
+    splent = PyprojectReader.for_product(str(PRODUCT)).splent_config
     entries = splent["features"] + splent.get("features_prod", [])
     return [entry for entry in entries if "@" not in entry]
 

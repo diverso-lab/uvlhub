@@ -8,12 +8,13 @@ first, and the contract and the migrator change in the same commit.
 
 from __future__ import annotations
 
-import tomllib
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 import sqlalchemy as sa
+
+from splent_framework.utils.pyproject_reader import PyprojectReader
 
 from uvlhub_splent.migration_v2 import contract as contract_module
 
@@ -79,7 +80,7 @@ def test_v14_reads_the_contract_from_the_inputs_schema(migrated, contract):
 def test_the_contract_is_written_for_the_pinned_features(contract):
     """Every feature of the product that has migrations is in [features].
     Its head, not its version, is held to what the product pins (below)."""
-    pins = tomllib.loads((PRODUCT / "pyproject.toml").read_text())["tool"]["splent"]
+    pins = PyprojectReader.for_product(str(PRODUCT)).splent_config
     pinned = {}
     for entry in pins["features"] + pins.get("features_prod", []):
         name, _, version = entry.split("/")[-1].partition("@")
@@ -101,7 +102,7 @@ def test_the_contract_is_written_for_the_pinned_features(contract):
 def test_each_head_is_the_last_revision_of_its_feature(contract):
     """At the version the product pins, whatever version the contract was
     written with: a release that adds no migration keeps the head."""
-    pins = tomllib.loads((PRODUCT / "pyproject.toml").read_text())["tool"]["splent"]
+    pins = PyprojectReader.for_product(str(PRODUCT)).splent_config
     pinned = {}
     for entry in pins["features"] + pins.get("features_prod", []):
         name, _, version = entry.split("/")[-1].partition("@")

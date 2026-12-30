@@ -26,6 +26,8 @@ import pytest
 import yaml
 from flask import url_for
 
+from splent_framework.utils.pyproject_reader import PyprojectReader
+
 from uvlhub_splent.config import canonical_host
 
 PRODUCT = Path(__file__).resolve().parents[1]
@@ -50,7 +52,7 @@ def _services(path: Path) -> dict:
 
 
 def _pinned_feature_dirs() -> list[Path]:
-    pins = tomllib.loads((PRODUCT / "pyproject.toml").read_text())["tool"]["splent"]
+    pins = PyprojectReader.for_product(str(PRODUCT)).splent_config
     found = []
     for entry in pins.get("features", []) + pins.get("features_prod", []):
         namespace, _sep, name = entry.partition("/")
@@ -293,7 +295,7 @@ def test_only_the_deploy_agent_holds_the_docker_socket():
 def test_webhook_is_not_selected():
     """The monolith's webhook redeployed from the web container through the
     Docker socket. autodeploy replaces it."""
-    pins = tomllib.loads((PRODUCT / "pyproject.toml").read_text())["tool"]["splent"]
+    pins = PyprojectReader.for_product(str(PRODUCT)).splent_config
     selected = " ".join(pins.get("features", []) + pins.get("features_prod", []))
     assert "splent_feature_webhook" not in selected
     assert "splent_feature_autodeploy" in selected
