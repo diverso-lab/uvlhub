@@ -1,4 +1,4 @@
-# splent-generated sha256 84158e1e357425dc63a9576d200a9df5dc593ac518620f561d8ca739a494339e
+# splent-generated sha256 4c832c770db1acce57a298b96b2db86fae4d53c1f828a6c657d64e171cea1124
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -54,6 +54,9 @@ jobs:
           set -o pipefail
           splent product:resolve --prod --strict
           splent feature:upgrade --yes 2>&1 | tee upgrade.log
+          # Writes again what follows from the versions, such as
+          # splent.contracts.json, which the validation compares.
+          splent product:resolve --prod --strict
 
       - name: Open a pull request
         working-directory: uvlhub_splent
@@ -61,14 +64,14 @@ jobs:
           FORGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: splent/feature-upgrades
         run: |
-          if git diff --quiet -- pyproject.toml; then
+          if git diff --quiet -- pyproject.toml splent.line.toml; then
             echo "Every feature is at its newest compatible release."
             exit 0
           fi
           git config user.name "splent-ci"
           git config user.email "ci@git.splent.io"
           git checkout -B "$BRANCH"
-          git add pyproject.toml
+          git add -u
           git commit -m "Upgrade the pinned features"
           git push --force "https://x-access-token:${FORGE_TOKEN}@git.splent.io/${GITHUB_REPOSITORY}.git" "$BRANCH"
           # The pull request goes to the branch the repository calls its default.

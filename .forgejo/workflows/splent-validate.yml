@@ -1,4 +1,4 @@
-# splent-generated sha256 20cdacb409c3c4fd3ca93aaec8909a9035b1452c08a1e84f4f9edd051af278b6
+# splent-generated sha256 d38f403788218a10d0946909ac00fb83f58aa1ef6b7c561c5306b510a2f38400
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -84,6 +84,13 @@ jobs:
 
       - name: Generate the deploy artifacts
         run: splent product:build --no-image
+
+      # A tag is a name its publisher can move, so an image run by redis:7.4
+      # or nginx:latest is other bytes on another day, from the same commit.
+      # The step is marked failed when one floats, and the job goes on.
+      - name: Every image the product deploys is pinned by digest
+        continue-on-error: true
+        run: splent check:images --strict
 
       # What the build writes is versioned, so a host deploys from a clone.
       # A change to the features or the configuration that skipped
@@ -234,12 +241,16 @@ jobs:
           if [ -f "$lock" ]; then export PIP_CONSTRAINT="$PWD/$lock"; fi
           python3 - <<'PY' > runtime.txt
           import tomllib
-          with open("uvlhub_splent/pyproject.toml", "rb") as f:
-              data = tomllib.load(f)
+          from pathlib import Path
+          product = Path("uvlhub_splent")
+          data = tomllib.loads((product / "pyproject.toml").read_text())
           pins = {"splent_framework": "", "splent_cli": ""}
-          runtime = data.get("tool", {}).get("splent", {}).get("runtime") or {}
-          pins.update({name: str(spec) for name, spec in runtime.items()})
-          for name, spec in pins.items():
+          # The release of the line the product follows, then what it pins itself.
+          line = product / "splent.line.toml"
+          if line.is_file():
+              pins.update(tomllib.loads(line.read_text()).get("runtime", {}))
+          pins.update(data.get("tool", {}).get("splent", {}).get("runtime") or {})
+          for name, spec in ((n, str(s)) for n, s in pins.items()):
               extra = "[dev]" if name == "splent_framework" else ""
               spec = "==" + spec if spec[:1].isdigit() else spec
               print(name + extra + spec)

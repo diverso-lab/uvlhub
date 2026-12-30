@@ -22,7 +22,7 @@
     "splent_feature_dataset": {
       "namespace": "splent_io",
       "distribution": "splent_feature_dataset",
-      "version": "0.20.0",
+      "version": "0.20.1",
       "entries": [
         "dataset",
         "landing",
@@ -51,7 +51,7 @@
     "splent_feature_explore": {
       "namespace": "splent_io",
       "distribution": "splent_feature_explore",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "entries": [
         "explore"
       ],
@@ -76,7 +76,7 @@
     "splent_feature_factlabel": {
       "namespace": "splent_io",
       "distribution": "splent_feature_factlabel",
-      "version": "0.8.5",
+      "version": "0.8.6",
       "entries": [
         "factlabel"
       ],
@@ -202,7 +202,7 @@
     "splent_feature_media": {
       "namespace": "splent_io",
       "distribution": "splent_feature_media",
-      "version": "0.14.1",
+      "version": "0.17.0",
       "entries": [
         "cropper"
       ],
@@ -220,7 +220,7 @@
     "splent_feature_rating": {
       "namespace": "splent_io",
       "distribution": "splent_feature_rating",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "entries": [
         "rating"
       ],
@@ -244,7 +244,7 @@
     "splent_feature_statistics": {
       "namespace": "splent_io",
       "distribution": "splent_feature_statistics",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "entries": [
         "statistics"
       ],
@@ -261,7 +261,7 @@
     "splent_feature_theme": {
       "namespace": "splent_io",
       "distribution": "splent_feature_theme",
-      "version": "0.17.2",
+      "version": "0.20.0",
       "entries": [
         "fonts"
       ],

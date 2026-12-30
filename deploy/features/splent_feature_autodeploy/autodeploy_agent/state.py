@@ -37,6 +37,7 @@ DEFAULT_STATE = {
     "pending_image": None,
     "running_image": None,
     "running_versions": None,
+    "running_image_config": None,
     "in_progress": None,
     "last_deploy": None,
 }

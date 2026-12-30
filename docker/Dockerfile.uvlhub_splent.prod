@@ -23,9 +23,10 @@
 
 # ── Stage 1: Third-party packages ────────────────────────────────────────────
 # Both stages on the same Debian release, so the packages the builder compiles
-# run on the runtime's libraries. The Python patch release follows the image,
-# which is how its security fixes arrive.
-FROM python:3.13-trixie AS deps
+# run on the runtime's libraries. Every image is pinned by version and digest,
+# so two builds of the same commit start from the same bytes; a Python patch
+# release, and the security fixes it brings, is an edit to these lines.
+FROM python:3.13.18-trixie@sha256:51db6babcbd039687e5362a676db5444b5926739abb03b10c8c6a8144872611f AS deps
 WORKDIR /workspace
 
 # System dependencies for building
@@ -90,31 +91,35 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # features of [tool.splent]. Its version and settings change with every
 # release, and the builder then reinstalls nothing, because these files are
 # the same.
-FROM python:3.13-trixie AS pins
+FROM python:3.13.18-trixie@sha256:51db6babcbd039687e5362a676db5444b5926739abb03b10c8c6a8144872611f AS pins
 WORKDIR /pins
-COPY pyproject.toml /tmp/pyproject.toml
+COPY pyproject.toml splent.line.tom[l] /tmp/product/
 
 # The framework, the CLI and the WSGI server, at the versions
 # [tool.splent.runtime] pins (a bare version means exactly that version),
 # then what the product itself depends on. splent product:build keeps the
 # framework and the CLI at the versions the product is built with, and a
-# release of the product refuses one PyPI does not serve.
-RUN python -c "import sys, tomllib; \
-data = tomllib.load(open('/tmp/pyproject.toml', 'rb')); \
-runtime = data.get('tool', {}).get('splent', {}).get('runtime') \
+# release of the product refuses one PyPI does not serve. A product that
+# follows a release of its line has them in splent.line.toml.
+RUN python -c "import pathlib, sys, tomllib; \
+data, line = [tomllib.loads(p.read_text()) if p.is_file() else {} \
+    for p in map(pathlib.Path('/tmp/product').joinpath, ('pyproject.toml', 'splent.line.toml'))]; \
+runtime = {**line.get('runtime', {}), **data.get('tool', {}).get('splent', {}).get('runtime', {})} \
     or sys.exit('[tool.splent.runtime] is missing from pyproject.toml. Run splent product:build.'); \
 print('\\n'.join([name + ('==' + str(spec) if str(spec)[:1].isdigit() else str(spec)) for name, spec in runtime.items()] \
     + list(data.get('project', {}).get('dependencies', []))))" \
         > /pins/runtime.txt
 
 # The features, with the PyPI names of those published under one of their
-# own, as feature:pip-install reads them.
+# own, as feature:pip-install reads them. With a line, what the product chooses
+# of it and the line itself.
 RUN python -c "import json, tomllib; \
-splent = tomllib.load(open('/tmp/pyproject.toml', 'rb')).get('tool', {}).get('splent', {}); \
-lines = ['[tool.splent]'] + [key + ' = ' + json.dumps(splent[key]) for key in ('features', 'features_dev', 'features_prod') if key in splent]; \
+splent = tomllib.load(open('/tmp/product/pyproject.toml', 'rb')).get('tool', {}).get('splent', {}); \
+lines = ['[tool.splent]'] + [key + ' = ' + json.dumps(splent[key]) for key in ('line', 'select', 'features', 'features_dev', 'features_prod') if key in splent]; \
 lines += ['[tool.splent.distributions]'] + [json.dumps(k) + ' = ' + json.dumps(v) for k, v in (splent.get('distributions') or {}).items()]; \
 print('\\n'.join(lines))" \
-        > /pins/pyproject.toml
+        > /pins/pyproject.toml \
+    && if [ -f /tmp/product/splent.line.toml ]; then cp /tmp/product/splent.line.toml /pins/; fi
 
 # ── Stage 3: Builder ─────────────────────────────────────────────────────────
 FROM deps AS builder
@@ -158,7 +163,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # belongs to the dev entrypoint and never runs here. A feature declared
 # without a version becomes a bare package name, so uv picks whatever PyPI
 # serves rather than the code in the workspace.
-COPY --from=pins /pins/pyproject.toml uvlhub_splent/pyproject.toml
+COPY --from=pins /pins/pyproject.toml /pins/splent.line.tom[l] uvlhub_splent/
 COPY docker/requirements.override[s] uvlhub_splent/docker/
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/root/.cache/pip \
@@ -210,7 +215,7 @@ RUN splent feature:compile --verify
 RUN rm -rf uvlhub_splent/node_modules uvlhub_splent/build
 
 # ── Stage 4: Runtime ─────────────────────────────────────────────────────────
-FROM python:3.13-slim-trixie
+FROM python:3.13.18-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
 WORKDIR /workspace
 
 # Minimal runtime dependencies. mariadb-client provides mariadb and

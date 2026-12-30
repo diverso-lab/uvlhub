@@ -23,58 +23,40 @@ core = [
 ]
 
 [tool.splent]
-cli_version = "1.61.0"
-features = [
-    "splent-io/splent_feature_academic_profile@v0.2.0",
-    "splent-io/splent_feature_elasticsearch@v0.3.2",
-    "splent-io/splent_feature_redis@v1.7.1",
-    "splent-io/splent_feature_session_redis@v1.3.1",
-    "splent-io/splent_feature_captcha_image@v0.3.1",
-    "splent-io/splent_feature_captcha@v0.3.0",
-    "splent-io/splent_feature_admin@v1.10.3",
-    "splent-io/splent_feature_signup@v0.6.2",
-    "splent-io/splent_feature_nginx@v1.7.1",
-    "splent-io/splent_feature_theme@v0.17.2",
-    "splent-io/splent_feature_public@v1.13.0",
-    "splent-io/splent_feature_hub_shell@v0.2.5",
-    "splent-io/splent_feature_orcid@v0.5.2",
-    "splent-io/splent_feature_github@v0.5.1",
-    "splent-io/splent_feature_autodeploy@v0.5.1",
-    "splent-io/splent_feature_identities@v0.7.1",
-    "splent-io/splent_feature_apikeys@v0.13.1",
-    "splent-io/splent_feature_zenodo@v0.7.1",
-    "splent-io/splent_feature_backup@v0.3.1",
-    "splent-io/splent_feature_curation@v0.2.2",
-    "splent-io/splent_feature_observability@v0.3.2",
-    "splent-io/splent_feature_audit@v0.3.0",
-    "splent-io/splent_feature_analytics@v0.2.0",
-    "splent-io/splent_feature_rating@v0.7.2",
-    "splent-io/splent_feature_explore@v0.12.0",
-    "splent-io/splent_feature_factlabel@v0.8.5",
-    "splent-io/splent_feature_statistics@v0.7.3",
-    "splent-io/splent_feature_citation@v0.3.3",
-    "splent-io/splent_feature_settings@v0.7.0",
-    "splent-io/splent_feature_media@v0.14.1",
-    "splent-io/splent_feature_team@v0.11.0",
-    "splent-io/splent_feature_uvl@v0.10.0",
-    "splent-io/splent_feature_auth@v1.28.1",
-    "splent-io/splent_feature_profile@v1.9.0",
-    "splent-io/splent_feature_confirmemail@v2.4.0",
-    "splent-io/splent_feature_reset@v2.4.0",
-    "splent-io/splent_feature_mail@v1.9.0",
-    "splent-io/splent_feature_hubfile@v0.15.1",
-    "splent-io/splent_feature_dataset@v0.20.0",
-    "splent-io/splent_feature_generator@v0.4.4",
-    "splent-io/splent_feature_apidocs@v0.5.1",
-    "splent-io/splent_feature_legacy_urls@v0.2.1",
-    "splent-io/splent_feature_dataset_api@v0.5.3",
-    "splent-io/splent_feature_dataset_transfer@v0.2.1",
-    "splent-io/splent_feature_icons@v0.1.0",
-    "splent-io/splent_feature_search@v0.5.3",
+cli_version = "1.95.1"
+line = "openhubs_spl@1.1.0"
+select = [
+    "academic_profile",
+    "elasticsearch",
+    "session_redis",
+    "captcha_image",
+    "signup",
+    "nginx",
+    "orcid",
+    "github",
+    "autodeploy",
+    "zenodo",
+    "backup",
+    "curation",
+    "observability",
+    "audit",
+    "analytics",
+    "rating",
+    "explore",
+    "factlabel",
+    "statistics",
+    "citation",
+    "team",
+    "confirmemail",
+    "reset",
+    "generator",
+    "apidocs",
+    "legacy_urls",
+    "dataset_api",
+    "dataset_transfer",
+    "mailhog",
+    "phpmyadmin",
 ]
-features_dev = ["splent-io/splent_feature_mailhog@v1.3.2", "splent-io/splent_feature_phpmyadmin@v1.2.1"]
-features_prod = []
-spl = "openhubs_spl"
 
 [tool.splent.release]
 channels = ["forge", "docker"]
@@ -84,12 +66,6 @@ registries = ["forge"]
 url = "https://github.com/diverso-lab/uvlhub"
 branches = ["main", "develop"]
 
-[tool.splent.spl_model]
-mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23859989"
-concept_doi = ""
-version = "11"
-file = "openhubs_spl.uvl"
 
 [tool.splent.config]
 SITE_NAME = "uvlhub"
@@ -161,10 +137,6 @@ order = { team = 30 }
 [tool.splent.test]
 env = ["MIGRATION_V2_TEST_*"]
 
-[tool.splent.runtime]
-splent_framework = "1.37.0"
-splent_cli = "1.71.1"
-gunicorn = ">=23,<24"
 
 [tool.setuptools.package-dir]
 "" = "src"

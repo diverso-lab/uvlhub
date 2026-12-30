@@ -23,10 +23,11 @@ echo ""
 
 features=$(python3 -c '
 import os, tomllib
-folder = os.getenv("SPLENT_APP_DIR") or "uvlhub_splent"
-with open("/workspace/" + folder + "/pyproject.toml", "rb") as f:
+from splent_framework.utils.pyproject_reader import PyprojectReader
+folder = "/workspace/" + (os.getenv("SPLENT_APP_DIR") or "uvlhub_splent")
+with open(folder + "/pyproject.toml", "rb") as f:
     data = tomllib.load(f)
-splent = data.get("tool", {}).get("splent", {})
+splent = PyprojectReader.for_product(folder).splent_config
 feats = list(splent.get("features", []))
 # SPLENT_ENV as the framework reads it: stripped, lowercased, and the long
 # spellings mapped to the short ones, so both install the same features_<env>.

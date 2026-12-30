@@ -64,7 +64,10 @@ run_step "02_0_db_wait"             "/workspace/uvlhub_splent/scripts/02_0_db_wa
 run_step "02_2_db_splent_migrations" "/workspace/uvlhub_splent/scripts/02_2_db_create_splent_migrations.sh"
 run_step "03_init_migrations"       "/workspace/uvlhub_splent/scripts/03_initialize_migrations.sh"
 run_step "04_handle_migrations"     "/workspace/uvlhub_splent/scripts/04_handle_migrations.sh"
-run_step "05_1_start_app_prod"      "/workspace/uvlhub_splent/scripts/05_1_start_app_prod.sh"
 
+# In this shell's place, not under it: `docker stop` signals the container's
+# main process only, and gunicorn has to hear it to finish the requests it is
+# answering. A shell in between would keep the signal to itself.
 echo ""
-echo "  entrypoint finished"
+echo "  [05_1_start_app_prod]"
+exec bash "/workspace/uvlhub_splent/scripts/05_1_start_app_prod.sh"
