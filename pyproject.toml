@@ -24,7 +24,7 @@ core = [
 
 [tool.splent]
 cli_version = "1.95.1"
-line = "openhubs_spl@1.1.0"
+line = "openhubs_spl@1.1.1"
 select = [
     "academic_profile",
     "elasticsearch",

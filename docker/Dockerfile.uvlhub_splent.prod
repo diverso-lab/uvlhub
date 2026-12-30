@@ -231,7 +231,10 @@ ENV SPLENT_APP=uvlhub_splent
 ENV WORKING_DIR=/workspace
 ENV SPLENT_CONTAINER=product
 ENV PYTHONUSERBASE=/opt/splent
-ENV PYTHONPATH=/opt/product
+# The product from its source, templates and all: the package installed in
+# /opt/product has only its Python files, and is there for its metadata and
+# its commands.
+ENV PYTHONPATH=/workspace/uvlhub_splent/src:/opt/product
 ENV PATH=/opt/splent/bin:$PATH
 
 # The user the app runs as. The image keeps root as its user so the entrypoint

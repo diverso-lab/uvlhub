@@ -9,9 +9,9 @@
     "splent_feature_apidocs": {
       "namespace": "splent_io",
       "distribution": "splent_feature_apidocs",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "entries": [],
-      "manifest_sha256": "a38f2f01ee6dfed9d0373378d0f7bd318acac55d910d6ff47ca3bc01e45a129b",
+      "manifest_sha256": "e4d1100e6be5a61f0fb577b80c8b17e4f4bac2c2630d43ff592c9d4bf5edc22e",
       "bundled": {
         "swagger-ui-dist": "5.17.14 Apache-2.0"
       },
@@ -22,7 +22,7 @@
     "splent_feature_dataset": {
       "namespace": "splent_io",
       "distribution": "splent_feature_dataset",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "entries": [
         "dataset",
         "landing",
@@ -51,7 +51,7 @@
     "splent_feature_explore": {
       "namespace": "splent_io",
       "distribution": "splent_feature_explore",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "entries": [
         "explore"
       ],
@@ -76,7 +76,7 @@
     "splent_feature_factlabel": {
       "namespace": "splent_io",
       "distribution": "splent_feature_factlabel",
-      "version": "0.8.6",
+      "version": "0.8.7",
       "entries": [
         "factlabel"
       ],
@@ -114,7 +114,7 @@
     "splent_feature_generator": {
       "namespace": "splent_io",
       "distribution": "splent_feature_generator",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "entries": [
         "generator",
         "llm_page",
@@ -144,7 +144,7 @@
     "splent_feature_hub_shell": {
       "namespace": "splent_io",
       "distribution": "splent_feature_hub_shell",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "entries": [
         "hub_shell",
         "hub_shell_error"
@@ -163,7 +163,7 @@
     "splent_feature_hubfile": {
       "namespace": "splent_io",
       "distribution": "splent_feature_hubfile",
-      "version": "0.15.1",
+      "version": "0.15.2",
       "entries": [
         "hubfile",
         "workbench"
@@ -185,11 +185,11 @@
     "splent_feature_icons": {
       "namespace": "splent_io",
       "distribution": "splent_feature_icons",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "entries": [
         "icons"
       ],
-      "manifest_sha256": "256862469b5668238f6c46765a6f2feca95adf28afe05fe8031950693ca04a7a",
+      "manifest_sha256": "c6e8520f43523d793a2a3b820dfcbfd0dcb66558743cb95ce6f336157e9c45c5",
       "bundled": {
         "lucide-static": "1.65.0 ISC",
         "simple-icons": "16.36.0 CC0-1.0",
@@ -202,7 +202,7 @@
     "splent_feature_media": {
       "namespace": "splent_io",
       "distribution": "splent_feature_media",
-      "version": "0.17.0",
+      "version": "0.17.1",
       "entries": [
         "cropper"
       ],
@@ -220,7 +220,7 @@
     "splent_feature_rating": {
       "namespace": "splent_io",
       "distribution": "splent_feature_rating",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "entries": [
         "rating"
       ],
@@ -244,7 +244,7 @@
     "splent_feature_statistics": {
       "namespace": "splent_io",
       "distribution": "splent_feature_statistics",
-      "version": "0.7.4",
+      "version": "0.7.5",
       "entries": [
         "statistics"
       ],
@@ -261,7 +261,7 @@
     "splent_feature_theme": {
       "namespace": "splent_io",
       "distribution": "splent_feature_theme",
-      "version": "0.20.0",
+      "version": "0.20.1",
       "entries": [
         "fonts"
       ],
@@ -277,7 +277,7 @@
     "splent_feature_uvl": {
       "namespace": "splent_io",
       "distribution": "splent_feature_uvl",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "entries": [
         "uvl"
       ],

@@ -2,7 +2,7 @@
 
 [line]
 name = "openhubs_spl"
-version = "1.1.0"
+version = "1.1.1"
 date = "2026-12-30"
 repository = "splent-io/splent_spl_openhubs"
 
@@ -15,11 +15,11 @@ file = "openhubs_spl.uvl"
 [runtime]
 gunicorn = ">=23,<24"
 splent_framework = "1.47.0"
-splent_cli = "1.95.0"
+splent_cli = "1.96.1"
 
 [features.about]
 package = "splent_io/splent_feature_about"
-version = "v0.6.2"
+version = "v0.6.3"
 
 [features.academic_profile]
 package = "splent_io/splent_feature_academic_profile"
@@ -30,37 +30,37 @@ needs = [
 
 [features.cloudflare]
 package = "splent_io/splent_feature_cloudflare"
-version = "v0.5.1"
+version = "v0.5.2"
 needs = [
     "captcha",
 ]
 
 [features.legal]
 package = "splent_io/splent_feature_legal"
-version = "v0.5.3"
+version = "v0.5.4"
 
 [features.local_publication]
 package = "splent_io/splent_feature_local_publication"
-version = "v0.2.2"
+version = "v0.2.3"
 
 [features.recaptcha]
 package = "splent_io/splent_feature_recaptcha"
-version = "v0.7.2"
+version = "v0.7.3"
 needs = [
     "captcha",
 ]
 
 [features.session_filesystem]
 package = "splent_io/splent_feature_session_filesystem"
-version = "v1.3.1"
+version = "v1.3.2"
 
 [features.elasticsearch]
 package = "splent_io/splent_feature_elasticsearch"
-version = "v0.3.2"
+version = "v0.3.3"
 
 [features.redis]
 package = "splent_io/splent_feature_redis"
-version = "v1.7.1"
+version = "v1.7.2"
 
 [features.session_redis]
 package = "splent_io/splent_feature_session_redis"
@@ -71,7 +71,7 @@ needs = [
 
 [features.captcha_image]
 package = "splent_io/splent_feature_captcha_image"
-version = "v0.3.2"
+version = "v0.3.3"
 needs = [
     "captcha",
 ]
@@ -82,34 +82,34 @@ version = "v0.3.0"
 
 [features.admin]
 package = "splent_io/splent_feature_admin"
-version = "v1.11.1"
+version = "v1.11.2"
 
 [features.signup]
 package = "splent_io/splent_feature_signup"
-version = "v0.7.0"
+version = "v0.7.1"
 
 [features.nginx]
 package = "splent_io/splent_feature_nginx"
-version = "v1.7.1"
+version = "v1.7.2"
 
 [features.theme]
 package = "splent_io/splent_feature_theme"
-version = "v0.20.0"
+version = "v0.20.1"
 always = true
 
 [features.public]
 package = "splent_io/splent_feature_public"
-version = "v1.13.0"
+version = "v1.13.1"
 always = true
 
 [features.hub_shell]
 package = "splent_io/splent_feature_hub_shell"
-version = "v0.2.5"
+version = "v0.2.6"
 always = true
 
 [features.orcid]
 package = "splent_io/splent_feature_orcid"
-version = "v0.5.3"
+version = "v0.5.4"
 needs = [
     "identities",
     "profile",
@@ -117,7 +117,7 @@ needs = [
 
 [features.github]
 package = "splent_io/splent_feature_github"
-version = "v0.5.2"
+version = "v0.5.3"
 needs = [
     "identities",
     "profile",
@@ -125,170 +125,170 @@ needs = [
 
 [features.autodeploy]
 package = "splent_io/splent_feature_autodeploy"
-version = "v0.6.0"
+version = "v0.6.1"
 needs = [
     "admin",
 ]
 
 [features.identities]
 package = "splent_io/splent_feature_identities"
-version = "v0.8.2"
+version = "v0.8.3"
 needs = [
     "profile",
 ]
 
 [features.apikeys]
 package = "splent_io/splent_feature_apikeys"
-version = "v0.15.0"
+version = "v0.15.1"
 
 [features.zenodo]
 package = "splent_io/splent_feature_zenodo"
-version = "v0.7.1"
+version = "v0.7.2"
 
 [features.backup]
 package = "splent_io/splent_feature_backup"
-version = "v0.3.1"
+version = "v0.3.2"
 
 [features.curation]
 package = "splent_io/splent_feature_curation"
-version = "v0.4.1"
+version = "v0.4.2"
 
 [features.observability]
 package = "splent_io/splent_feature_observability"
-version = "v0.3.2"
+version = "v0.3.3"
 
 [features.audit]
 package = "splent_io/splent_feature_audit"
-version = "v0.3.1"
+version = "v0.3.2"
 
 [features.analytics]
 package = "splent_io/splent_feature_analytics"
-version = "v0.2.0"
+version = "v0.2.1"
 
 [features.rating]
 package = "splent_io/splent_feature_rating"
-version = "v0.7.3"
+version = "v0.7.4"
 
 [features.explore]
 package = "splent_io/splent_feature_explore"
-version = "v0.12.1"
+version = "v0.12.2"
 needs = [
     "search",
 ]
 
 [features.factlabel]
 package = "splent_io/splent_feature_factlabel"
-version = "v0.8.6"
+version = "v0.8.7"
 needs = [
     "uvl",
 ]
 
 [features.statistics]
 package = "splent_io/splent_feature_statistics"
-version = "v0.7.4"
+version = "v0.7.5"
 
 [features.citation]
 package = "splent_io/splent_feature_citation"
-version = "v0.3.4"
+version = "v0.3.5"
 
 [features.settings]
 package = "splent_io/splent_feature_settings"
-version = "v0.9.0"
+version = "v0.9.1"
 always = true
 
 [features.media]
 package = "splent_io/splent_feature_media"
-version = "v0.17.0"
+version = "v0.17.1"
 
 [features.team]
 package = "splent_io/splent_feature_team"
-version = "v0.13.2"
+version = "v0.13.3"
 needs = [
     "media",
 ]
 
 [features.uvl]
 package = "splent_io/splent_feature_uvl"
-version = "v0.10.0"
+version = "v0.10.1"
 
 [features.auth]
 package = "splent_io/splent_feature_auth"
-version = "v1.30.1"
+version = "v1.30.2"
 always = true
 
 [features.profile]
 package = "splent_io/splent_feature_profile"
-version = "v1.10.0"
+version = "v1.10.1"
 
 [features.confirmemail]
 package = "splent_io/splent_feature_confirmemail"
-version = "v2.5.0"
+version = "v2.5.1"
 needs = [
     "mail",
 ]
 
 [features.reset]
 package = "splent_io/splent_feature_reset"
-version = "v2.6.0"
+version = "v2.6.1"
 needs = [
     "mail",
 ]
 
 [features.mail]
 package = "splent_io/splent_feature_mail"
-version = "v1.10.1"
+version = "v1.10.2"
 
 [features.hubfile]
 package = "splent_io/splent_feature_hubfile"
-version = "v0.15.1"
+version = "v0.15.2"
 always = true
 
 [features.dataset]
 package = "splent_io/splent_feature_dataset"
-version = "v0.20.1"
+version = "v0.20.2"
 always = true
 
 [features.generator]
 package = "splent_io/splent_feature_generator"
-version = "v0.4.4"
+version = "v0.4.5"
 needs = [
     "uvl",
 ]
 
 [features.apidocs]
 package = "splent_io/splent_feature_apidocs"
-version = "v0.5.1"
+version = "v0.5.2"
 
 [features.legacy_urls]
 package = "splent_io/splent_feature_legacy_urls"
-version = "v0.2.2"
+version = "v0.2.3"
 
 [features.dataset_api]
 package = "splent_io/splent_feature_dataset_api"
-version = "v0.5.3"
+version = "v0.5.4"
 needs = [
     "apikeys",
 ]
 
 [features.dataset_transfer]
 package = "splent_io/splent_feature_dataset_transfer"
-version = "v0.3.1"
+version = "v0.3.2"
 needs = [
     "mail",
 ]
 
 [features.icons]
 package = "splent_io/splent_feature_icons"
-version = "v0.1.0"
+version = "v0.1.1"
 always = true
 
 [features.search]
 package = "splent_io/splent_feature_search"
-version = "v0.5.3"
+version = "v0.5.4"
 
 [features.mailhog]
 package = "splent_io/splent_feature_mailhog"
-version = "v1.3.2"
+version = "v1.3.3"
 env = "dev"
 needs = [
     "mail",
@@ -296,5 +296,5 @@ needs = [
 
 [features.phpmyadmin]
 package = "splent_io/splent_feature_phpmyadmin"
-version = "v1.2.1"
+version = "v1.2.2"
 env = "dev"
